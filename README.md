@@ -2,7 +2,7 @@
 
 Lean 4 extensions for classical mechanics, building on Physlib.
 
-> **Status:** Just started. One small result shows that the build works. The shared repository, UI, documentation and build architecture of PhysicsKits and PhysLib Extensions is being reorganized, so more structure waits until the shared conventions settle.
+> **Status:** The first results cover particle systems and the inverted oscillator. The shared repository, UI, documentation and build architecture of PhysicsKits and PhysLib Extensions is being reorganized, so more structure waits until the shared conventions settle.
 
 ## Planned scope
 
@@ -10,7 +10,7 @@ Lean 4 extensions for classical mechanics, building on Physlib.
 - Formalize genuinely missing results used by CMKit
 - Document exact hypotheses, proof dependencies and numerical verification boundaries
 
-A candidate first result is the nonlinear pendulum trajectory/period correspondence, subject to checking current upstream work.
+A candidate further result is the nonlinear pendulum trajectory/period correspondence, subject to checking current upstream work.
 
 ## What Physlib already has
 
@@ -28,6 +28,21 @@ This library uses those definitions and results, and is for what they don't cove
 | Result | Lean | Conditions |
 | --- | --- | --- |
 | The kinetic energy of a system of particles is at least `M‖V‖²/2`, with `M` the total mass and `V` the velocity of the centre of mass. | `centerOfMass_kineticEnergy_le` (`Particles/KineticEnergy`) | Any `NewtonianSystem` of Physlib, at any time. A corollary of Physlib's split of the kinetic energy. |
+| A bounded control can take an inverted oscillator to its stable line in finite time exactly when `∣G₀∣ < B`. The least time is `−log(1 − ∣G₀∣/B)/a`. | [`Inverted.capture_iff`, `Inverted.least_captureTime`](PhyslibClassicalMechanics/Oscillators/Inverted.lean) | Positive growth rate and force limit. The reduced trajectory is continuous on the closed interval and obeys the controlled differential equation at every interior point. |
+
+### Inverted oscillator
+
+For unit mass, use `x″ = a²x − F` with `a > 0` in inverse seconds and `∣F∣ ≤ M` in metres per second squared.
+The growing coordinate `G = (x + x′/a)/2` and bound `B = M/(2a²)` are lengths. The projection
+theorems give `G′ = aG − u` and `∣u∣ ≤ aB` with `u = F/(2a)`. The control may vary with time.
+
+The proof bounds `exp(−at)(G − B)` by differentiating it and applies the same argument after reflection.
+Full opposition attains the least time in the reduced equation. At the edge it can only hold the growing
+coordinate fixed. Beyond the edge even full opposition leaves exponential growth. The file checks a
+zero start and a start at half the threshold. The target is the stable line `G = 0`. The proof leaves
+the decaying coordinate free and puts no bound on earlier displacement. The
+[CMKit lab](https://github.com/TonyXTYan/CMKit/blob/main/docs/inverted-oscillator.md)
+illustrates the distinction and checks numerical trajectories separately.
 
 ## Build
 
