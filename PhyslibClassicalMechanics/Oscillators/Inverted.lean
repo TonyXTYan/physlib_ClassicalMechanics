@@ -36,7 +36,8 @@ theorem growing_derivative {x v : ℝ → ℝ} {F : ℝ} (ha : 0 < a)
     HasDerivAt (fun s => (x s + v s / a) / 2)
       (a * ((x t + v t / a) / 2) - F / (2*a)) t := by
   apply ((hx.add (hv.div_const a)).div_const 2).congr_deriv
-  field_simp <;> ring
+  field_simp
+  ring
 
 /-- Convert an absolute acceleration limit to the bound on the reduced control. -/
 theorem control_bound {F M : ℝ} (ha : 0 < a) (hF : |F| ≤ M) :
@@ -44,7 +45,7 @@ theorem control_bound {F M : ℝ} (ha : 0 < a) (hF : |F| ≤ M) :
   rw [abs_div, abs_of_pos (show 0 < 2*a from mul_pos zero_lt_two ha)]
   calc
     _ ≤ M / (2*a) := div_le_div_of_nonneg_right hF (mul_pos zero_lt_two ha).le
-    _ = _ := by field_simp <;> ring
+    _ = _ := by field_simp
 
 /-- A controlled arc through time `t`. The input may vary with time.
 Only the growing coordinate of the motion is prescribed. -/
@@ -72,7 +73,7 @@ theorem Arc.comparison (h : Arc a B t G u) :
     · rw [interior_Icc]
       intro s hs
       have hd := ((hasDerivAt_id' s).const_mul a).neg.exp.mul ((h.equation s hs).sub_const B)
-      exact (hd.congr_deriv (by ring)).hasDerivWithinAt
+      exact (hd.congr_deriv (by simp only [Pi.neg_apply]; ring)).hasDerivWithinAt
     · rw [interior_Icc]
       intro s hs
       exact mul_nonneg (exp_pos _).le (sub_nonneg.mpr (le_trans (le_abs_self _) (h.bound s hs)))
@@ -139,7 +140,7 @@ theorem least_captureTime (ha : 0 < a) (hB : 0 < B) (hg : |g| < B) :
       unfold brake captureTime
       rw [mul_div_cancel₀ _ ha.ne', exp_neg, exp_log pos]
       field_simp
-      <;> ring
+      ring
     have arc := brake_arc ha hB ht |g|
     rcases le_total 0 g with h | h
     · exact ⟨_, _, arc, by simp [brake, abs_of_nonneg h], hit⟩
@@ -170,7 +171,7 @@ theorem captureTime_half (a : ℝ) (hB : 0 < B) :
   have half : 1 - |B/2|/B = (2 : ℝ)⁻¹ := by
     rw [abs_of_pos (div_pos hB zero_lt_two)]
     field_simp
-    <;> ring
+    ring
   rw [half, log_inv, neg_neg]
 
 end
