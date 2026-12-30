@@ -2,7 +2,7 @@
 
 Lean 4 extensions for classical mechanics, building on Physlib.
 
-> **Status:** The first results cover particle systems and the inverted oscillator. The shared repository, UI, documentation and build architecture of PhysicsKits and PhysLib Extensions is being reorganized, so more structure waits until the shared conventions settle.
+> **Status:** The first results cover particle systems, the inverted oscillator and coupled oscillators. The shared repository, UI, documentation and build architecture of PhysicsKits and PhysLib Extensions is being reorganized, so more structure waits until the shared conventions settle.
 
 ## Planned scope
 
@@ -29,6 +29,7 @@ This library uses those definitions and results, and is for what they don't cove
 | --- | --- | --- |
 | The kinetic energy of a system of particles is at least `M‖V‖²/2`, with `M` the total mass and `V` the velocity of the centre of mass. | `centerOfMass_kineticEnergy_le` (`Particles/KineticEnergy`) | Any `NewtonianSystem` of Physlib, at any time. A corollary of Physlib's split of the kinetic energy. |
 | A bounded control can take an inverted oscillator to its stable line in finite time exactly when `∣G₀∣ < B`. The least time is `−log(1 − ∣G₀∣/B)/a`. | [`Inverted.capture_iff`, `Inverted.least_captureTime`](PhyslibClassicalMechanics/Oscillators/Inverted.lean) | Positive growth rate and force limit. The reduced trajectory is continuous on the closed interval and obeys the controlled differential equation at every interior point. |
+| For two damped oscillators the strict quartic Hurwitz inequalities reduce to one interval for the product of the cross couplings. A purely imaginary pair occurs at the lower end and a zero root at the upper end. | [`Coupled.determinant`, `hurwitz_iff`, `imaginary_pair`, `zero_root`](PhyslibClassicalMechanics/Oscillators/Coupled.lean) | Positive diagonal stiffnesses and damping rates, real instantaneous position coupling. The general Routh–Hurwitz theorem connecting the inequalities with decay is taken from outside this library. |
 
 ### Inverted oscillator
 
@@ -43,6 +44,18 @@ zero start and a start at half the threshold. The target is the stable line `G =
 the decaying coordinate free and puts no bound on earlier displacement. The
 [CMKit lab](https://github.com/TonyXTYan/CMKit/blob/main/docs/inverted-oscillator.md)
 illustrates the distinction and checks numerical trajectories separately.
+
+### Coupled oscillators
+
+For `x″ + 2g x′ + a x + b y = 0` and `y″ + 2h y′ + c x + d y = 0`, set
+`Ω² = (g d + h a)/(g + h)`. The interval is
+
+    −g h [((a − d)/(g + h))² + 4 Ω²] < b c < a d.
+
+With time in seconds and both displacements in metres, the two damping rates are in s⁻¹,
+the four stiffnesses per unit mass in s⁻² and the bounds in s⁻⁴. In particular, for
+`a = 1`, `d = 4`, `g = 1/2` and `h = 1` the interval is `(−6, 4)`. The proof includes
+an example with `b = 1` and `c = −3`.
 
 ## Build
 
