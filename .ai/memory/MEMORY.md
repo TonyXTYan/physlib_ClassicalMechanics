@@ -8,4 +8,5 @@ Index of active memory files. One line per file.
 
 ## Results (`results/`)
 
+- [Website](results/2026-12-31-website.md): the generated reference and the documentation website (31 Dec 2026, settled).
 - [Setup](results/2026-12-29-setup.md): scope, pins and licence (29 Dec 2026, settled).
