@@ -4,6 +4,12 @@ Lean 4 extensions for classical mechanics, building on Physlib.
 
 > **Status:** The first results cover particle systems, the inverted oscillator and coupled oscillators. The shared repository, UI, documentation and build architecture of PhysicsKits and PhysLib Extensions is being reorganized, so more structure waits until the shared conventions settle.
 
+**Look a result up** in the [plain-text reference](docs/README.md), which gives every statement with all of its
+hypotheses, or search the [list of declarations](docs/declarations.tsv).
+
+The [documentation website](https://tonyxtyan.github.io/physlib_ClassicalMechanics/) is made from the same
+compiled library when `main` changes.
+
 ## Planned scope
 
 - Inventory existing Physlib and PhyslibAlpha definitions and theorems
@@ -66,6 +72,8 @@ lake exe cache get                      # prebuilt Mathlib
 lake build
 lake env lean scripts/CheckAxioms.lean  # no sorry, standard axioms only
 ```
+
+After a change to a statement or a docstring, run `lake env lean --run scripts/AgentDocs.lean` and commit `docs/`.
 
 ## Related projects
 
